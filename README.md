@@ -24,7 +24,7 @@ There is deliberately no `lib/nd-spell.so` symlink (see `axil-nd-wts` for
 why: `mods.load` names the installed filename, and the OpenBSD packing list
 never lists a symlink).
 
-Also packaged for deb, apk, rpm, brew and openbsd from a `v*` tag.
+Also packaged across all 9 platforms (`deb`, `apk`, `rpm`, `pacman`, `brew`, `openbsd`, `winget` + Scoop, `android-lib`, and `ios-lib` + SwiftPM XCFramework) from a `v*` tag.
 
 It installs no header because it exports no API — every symbol it defines is
 discovered by the engine, not called by another module.

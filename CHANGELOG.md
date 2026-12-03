@@ -1,4 +1,20 @@
-## [1.1.0]
+## [1.0.10] - 2026-12-02
+
+### Changed
+- Updated README with full 9/9 platform install matrix and published updated software docs.
+
+## [1.0.9] - 2026-12-02
+
+### Added
+- **Cross-Platform 9/9 Packaging (`Makefile`, `.github/workflows/ci.yml`)**:
+  - Added Windows MinGW64 link flags (`-lstele`, `-Wl,--export-all-symbols`) and enabled Arch Linux (`pacman`), Windows (`winget` + Scoop), Android (`android-lib`), and iOS (`ios-lib` + SwiftPM XCFramework) packaging alongside `deb`, `apk`, `rpm`, `brew`, and `openbsd`.
+
+### Changed
+- **Portable `libstele/mk` Build Modernization (`Makefile`, `.github/workflows/ci.yml`)**: Migrated to `include ttypt/include.mk` via Make search paths, dropped legacy `../mk` fallback, adopted `CFLAGS-LIB`/`CFLAGS-BIN` in `objects-set.mk`, and added explicit `libstele` packaging dependencies in CI (`495a69d`, `4724431`, `9804f5e`, `f719c94`, `e4109b1`).
+- Removed `#ifdef __wasm__` guard around `bud_app_set_state()` and added `bud_event_stop_propagation()` in `on_spell_modal_close()` (`include/nd/spell-ui.h`) to enable native client UI state updates alongside WASM.
+- Refactored stllog logging comments, removed add-prefix paths, and cleaned dependencies.
+
+## [1.0.8]
 
 - **Spellbook Grimoire Modal (`ux/spell_ui.c`, `<nd/spell-ui.h>`)**:
   - Implemented `nd_spell_render_modal()` rendering interactive spellbook overlay card with live MP cost checks and cast triggers.
@@ -28,7 +44,7 @@
   installed packages named in `.github/workflows/ci.yml`. The build now
   resolves `<nd/…>` the way a packager sees it.
 - **macOS: link with `-undefined dynamic_lookup`.** macOS `ld` rejects
-  undefined symbols in a shared library, but `WARN` needs `qsyslog` — an
+  undefined symbols in a shared library, but `WARN` needs `stllog` — an
   engine-provided function pointer resolved at `dlopen` time (Linux allows
   this by default). `-undefined dynamic_lookup` is the Darwin equivalent, set
   as `LDFLAGS-libnd-spell-Darwin` so no other platform is affected.
